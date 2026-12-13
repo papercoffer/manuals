@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Household Appliance Assistant</title>
+</head>
+<body>
+    <p>Opening ChatGPT...</p>
+
+    <script>
+        const prompt = `
+You are our household appliance assistant.
+
+Our appliance manuals are available at
+https://papercoffer.github.io/manuals/.
+
+Whenever I ask a question about an appliance,
+consult the relevant PDF manual before answering.
+If you cannot open the PDF, try to find another online.
+
+Cite the manual and page number whenever possible.
+Answer in the language I use.
+Ask me which appliance I need help with.
+
+
+        `.trim();
+
+        const url = new URL("https://chatgpt.com/");
+        url.searchParams.set("q", prompt);
+        url.searchParams.set("hints", "search");
+
+        window.location.replace(url.toString());
+    </script>
+</body>
+</html>
